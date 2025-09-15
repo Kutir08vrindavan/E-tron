@@ -1,56 +1,87 @@
-import React from 'react';
+// src/components/Features.jsx
+import { Battery, Droplet, FlaskConical, Beaker, ArrowRight } from "lucide-react"; 
+import { motion } from "framer-motion";
+import AboutSection from "./AboutSection"; 
 
-const Features = () => {
+export default function Features() {
+  const features = [
+    {
+      title: "Electrolyte",
+      desc: "High-quality electrolyte ensuring safe and efficient battery performance.",
+      icon: <Beaker className="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Water Charging Tub",
+      desc: "Durable tubs designed for precise water charging and reliable usage.",
+      icon: <Droplet className="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Battery Acid Dilution Plant",
+      desc: "Advanced plants engineered for efficient and safe acid dilution processes.",
+      icon: <FlaskConical className="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Acid Storage Tank",
+      desc: "High-strength tanks ensuring safety, reliability, and long-lasting performance.",
+      icon: <Battery className="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+  ];
+
   return (
-    <section className="features-section py-8 px-4 md:px-8 bg-gray-50">
-      <div className="features-heading text-center mb-8">
-        <h2 className="text-3xl font-bold text-[#001f3d] mb-2">Our Features</h2>
-        <p className="text-gray-600 text-lg">Explore what makes our services stand out in the digital landscape.</p>
-      </div>
-      <div className="features-boxes grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {[{
-          title: "Google My Business (GMB)",
-          img: "https://www.elearninfotech.com/img/skills/digitalmarketing/google-ads.webp",
-          desc: "Enhance local visibility with optimized GMB listings."
-        },
-        {
-          title: "SEO-Driven Strategy",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl0I0lp5K9oTkcQNRqvnye0rY_tybaByhuUaP_BNgSH569apwOlMcyjWWiIfeK6k60HK8&usqp=CAU",
-          desc: "Boost your search rankings with effective SEO techniques."
-        },
-        {
-          title: "Content Creation",
-          img: "https://th.bing.com/th/id/OIP.CLBVr2MZCQHk1-Mb_rWIAQHaHa?pid=ImgDet&w=159&h=159&c=7",
-          desc: "Drive engagement with high-quality, relevant content across platforms."
-        },
-        {
-          title: "Advanced Analytics",
-          img: "https://cdn-icons-png.flaticon.com/512/4202/4202840.png",
-          desc: "Track, measure, and refine your digital campaigns with precision."
-        },
-        {
-          title: "Social Media Marketing",
-          img: "https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
-          desc: "Connect with your audience through curated social strategies."
-        },
-        {
-          title: "Email Campaigns",
-          img: "https://bowwe.com/upload/domain/37991/images/university/recruitment-specialist.webp?3820038",
-          desc: "Send impactful emails that nurture leads and improve conversions."
-        }].map((feature, i) => (
-          <div className="features-box bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300" key={i}>
-            <img 
-              src={feature.img} 
-              alt={feature.title} 
-              className="feature-img w-full h-40 object-contain rounded-md mx-auto mb-4" 
-            /> {/* Set the image to a smaller size with object-contain */}
-            <h3 className="text-xl font-semibold text-[#001f3d]">{feature.title}</h3>
-            <p className="text-gray-600 text-sm">{feature.desc}</p>
+    <>
+      {/* Features Section */}
+      <section className="py-16 md:py-20 bg-white overflow-hidden" id="features">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 text-center">
+          {/* Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-2xl md:text-4xl font-bold mb-12 text-gray-800 font-['Poppins']"
+          >
+            Our <span className="text-[#d96327]">Services</span>
+          </motion.h2>
+
+          {/* Responsive Grid of Features */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="p-6 md:p-8 rounded-2xl shadow-lg border-2 border-[#d96327] bg-white font-['Poppins'] 
+                           transition-all duration-300 hover:bg-[#283b91] hover:text-white cursor-pointer relative group"
+              >
+                {/* Icon */}
+                <div className="flex justify-center mb-4 md:mb-6 text-[#d96327] group-hover:text-white transition-colors duration-300">
+                  {feature.icon}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg md:text-xl font-semibold mb-2 md:mb-4 text-[#d96327] group-hover:text-white transition-colors duration-300">
+                  {feature.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-sm md:text-base text-gray-600 group-hover:text-gray-100 transition-colors duration-300">
+                  {feature.desc}
+                </p>
+
+                {/* Arrow on hover */}
+                <motion.div
+                  className="absolute bottom-3 right-3 md:bottom-4 md:right-4 opacity-0 group-hover:opacity-100 text-white"
+                  initial={{ x: -10 }}
+                  animate={{ x: 0 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
+                </motion.div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
+
+      {/* AboutSection comes right after Features */}
+      <AboutSection />
+    </>
   );
 }
-
-export default Features;

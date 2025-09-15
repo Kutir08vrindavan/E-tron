@@ -1,174 +1,85 @@
-import React, { useState } from "react";
+// src/components/Features.jsx
+import { Battery, Droplet, FlaskConical, Beaker, ArrowRight } from "lucide-react"; 
+import { motion } from "framer-motion";
 
-const Service = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-  });
-  const [successMessage, setSuccessMessage] = useState("");
-
-  const handleOpenModal = (plan) => {
-    setSelectedPlan(plan);
-    setIsModalOpen(true);
-    setSuccessMessage("");
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedPlan("");
-    setFormData({ name: "", email: "", phone: "" });
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSuccessMessage("✅ Booking successful!");
-    setFormData({ name: "", email: "", phone: "" });
-    setTimeout(() => {
-      setIsModalOpen(false);
-    }, 2000);
-  };
+export default function Features() {
+  const features = [
+    {
+      title: "Electrolyte",
+      desc: "High-quality electrolyte ensuring safe and efficient battery performance.",
+      icon: <Beaker className="w-12 h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Water Charging Tub",
+      desc: "Durable tubs designed for precise water charging and reliable usage.",
+      icon: <Droplet className="w-12 h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Battery Acid Dilution Plant",
+      desc: "Advanced plants engineered for efficient and safe acid dilution processes.",
+      icon: <FlaskConical className="w-12 h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+    {
+      title: "Acid Storage Tank",
+      desc: "High-strength tanks ensuring safety, reliability, and long-lasting performance.",
+      icon: <Battery className="w-12 h-12 transition-colors duration-300 text-[#d96327]" />,
+    },
+  ];
 
   return (
-    <div className="container mx-auto p-6">
-      <h2 className="text-3xl font-bold text-center mb-8">
-        Our Digital Marketing Services
-      </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {["Basic", "Standard", "Professional"].map((plan, idx) => {
-          const prices = ["₹10999/month", "₹17,999/month", "₹27,999/month"];
-          const descriptions = [
-            "Perfect for Small Businesses & Startups",
-            "For Growing Businesses Ready to Scale",
-            "Advanced Features for Maximum Efficiency",
-          ];
+    <>
+      {/* Features Section */}
+      <section className="py-20 bg-white overflow-hidden" id="features">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          {/* Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-3xl md:text-4xl font-bold mb-12 text-gray-800 font-['Poppins']"
+          >
+            Our <span className="text-[#d96327]">Services</span>
+          </motion.h2>
 
-          return (
-            <div
-              key={plan}
-              className="p-6 rounded-lg shadow-lg hover:shadow-xl transition-all bg-[#1d3c6b] text-white"
-            >
-              <h3 className="text-xl font-semibold mb-2">{plan} Plan</h3>
-              <p className="font-medium mb-4">{descriptions[idx]}</p>
-              <p className="text-2xl font-bold mb-4">{prices[idx]}</p>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>SEO (Search Engine Optimization)</li>
-                <li>Social Media Optimization (SMO)</li>
-                <li>Pay-Per-Click (PPC) Ads</li>
-                <li>Content Marketing</li>
-                <li>Website Optimization</li>
-                <li>Google My Business (GMB)</li>
-                <li>Reporting & Analytics</li>
-                <li>Support</li>
-              </ul>
-              <button
-                className="mt-4 py-2 px-4 bg-white text-[#1d3c6b] font-semibold rounded-lg hover:bg-gray-100 transition"
-                onClick={() => handleOpenModal(`${plan} Plan - ${prices[idx]}`)}
+          {/* Static Grid of Features */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="p-8 rounded-2xl shadow-lg border-2 border-[#d96327] bg-white font-['Poppins'] 
+                           transition-all duration-300 hover:bg-[#283b91] hover:text-white cursor-pointer relative group"
               >
-                Book Now
-              </button>
-            </div>
-          );
-        })}
-      </div>
+                {/* Icon */}
+                <div className="flex justify-center mb-6 text-[#d96327] group-hover:text-white transition-colors duration-300">
+                  {feature.icon}
+                </div>
 
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-lg w-full">
-            <h2 className="text-2xl font-semibold mb-4">Get Started</h2>
-            <form className="space-y-4" onSubmit={handleSubmit}>
-              <div>
-                <label className="block text-lg font-medium text-gray-700">
-                  Name:
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  required
-                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+                {/* Title */}
+                <h3 className="text-xl font-semibold mb-4 text-[#d96327] group-hover:text-white transition-colors duration-300">
+                  {feature.title}
+                </h3>
 
-              <div>
-                <label className="block text-lg font-medium text-gray-700">
-                  Email:
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Your email"
-                  required
-                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-lg font-medium text-gray-700">
-                  Phone:
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Your phone number"
-                  required
-                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-lg font-medium text-gray-700">
-                  Selected Plan:
-                </label>
-                <input
-                  type="text"
-                  value={selectedPlan}
-                  readOnly
-                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none bg-gray-100"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 bg-blue-500 text-white font-bold rounded-md hover:bg-blue-600 transition duration-300"
-              >
-                Submit
-              </button>
-              <button
-                type="button"
-                className="w-full py-3 mt-4 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition duration-300"
-                onClick={handleCloseModal}
-              >
-                Cancel
-              </button>
-
-              {successMessage && (
-                <p className="text-center text-green-500 mt-4">
-                  {successMessage}
+                {/* Description */}
+                <p className="text-gray-600 group-hover:text-gray-100 transition-colors duration-300">
+                  {feature.desc}
                 </p>
-              )}
-            </form>
+
+                {/* Arrow on hover */}
+                <motion.div
+                  className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 text-white"
+                  initial={{ x: -10 }}
+                  animate={{ x: 0 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <ArrowRight className="w-6 h-6" />
+                </motion.div>
+              </div>
+            ))}
           </div>
         </div>
-      )}
-    </div>
-  );
-};
+      </section>
 
-export default Service;
+      {/* AboutSection comes right after Features */}
+    </>
+  );
+}

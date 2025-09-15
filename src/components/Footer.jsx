@@ -1,72 +1,109 @@
 // src/components/Footer.jsx
-import React from "react";
-import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";  // ← updated import
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white mt-10">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        
-        {/* IT Services */}
+    <footer
+      className="text-white font-['Playfair_Display'] mt-12"
+      style={{ backgroundColor: "#283b91" }} // 👈 Custom Hex color
+    >
+      <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8">
+        {/* Company Info */}
         <div>
-          <h3 className="text-lg font-semibold mb-4">IT Infrastructure Services</h3>
-          <ul className="space-y-2 text-sm">
-            <li>IT Infrastructure Services</li>
-            <li>Help Desk Support</li>
-            <li>Cloud Solutions</li>
-            <li>Custom IT Solutions</li>
-          </ul>
+          <h2 className="text-xl font-bold mb-2">E-tron</h2>
+          <p className="text-gray-300">
+            Leading the way in innovative technology solutions. Contact us for
+            more information.
+          </p>
         </div>
 
-        {/* Web & Marketing */}
+        {/* Quick Links */}
         <div>
-          <h3 className="text-lg font-semibold mb-4">Web Development & Design</h3>
-          <ul className="space-y-2 text-sm">
-            <li>Digital Marketing Services</li>
-            <li>Search Engine Optimization</li>
-            <li>Pay-Per-Click Advertising</li>
-            <li>Social Media Management</li>
-            <li>Content Marketing</li>
-          </ul>
-        </div>
-
-        {/* Contact Info */}
-        <div>
-          <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
-          <ul className="space-y-2 text-sm">
-            <li>Email: <a href="mailto:info@thinkacademies.in" className="text-blue-400 hover:underline">info@thinkacademies.in</a></li>
-            <li>Phone: <a href="tel:+918383989274" className="text-blue-400 hover:underline">+91-8383989274</a></li>
+          <h2 className="text-xl font-bold mb-2">Quick Links</h2>
+          <ul className="space-y-1">
             <li>
-              Address:<br />
-              6th Floor, Altf Spaces, Sector-142,<br />
-              Noida, Uttar Pradesh - 201304
+              <a href="/" className="hover:text-orange-400 transition-colors">Home</a>
+            </li>
+            <li>
+              <a href="/about" className="hover:text-orange-400 transition-colors">About</a>
+            </li>
+            <li>
+              <a href="/services" className="hover:text-orange-400 transition-colors">Services</a>
+            </li>
+            <li>
+              <a href="/blogs" className="hover:text-orange-400 transition-colors">Blogs</a>
+            </li>
+            <li>
+              <a href="/contact" className="hover:text-orange-400 transition-colors">Contact</a>
             </li>
           </ul>
         </div>
 
-        {/* Social Media */}
+        {/* Policies & FAQs */}
         <div>
-          <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
-          <div className="flex space-x-4 text-xl">
-            <a href="https://www.instagram.com/thinkacademies/#" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500">
+          <h2 className="text-xl font-bold mb-2">Support</h2>
+          <ul className="space-y-1">
+            <li>
+              <a href="/faqs" className="hover:text-orange-400 transition-colors">FAQs</a>
+            </li>
+            <li>
+              <a href="/privacy-policy" className="hover:text-orange-400 transition-colors">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="/terms" className="hover:text-orange-400 transition-colors">Terms & Conditions</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Subscribe & Social Media */}
+        <div>
+          <h2 className="text-xl font-bold mb-2">Subscribe</h2>
+          <p className="text-gray-300 mb-2">Get latest updates via email</p>
+          <div className="flex mb-4">
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="w-full px-3 py-2 rounded-l-lg focus:outline-none text-black"
+            />
+            <button className="bg-[176eb5] px-4 py-2 rounded-r-lg hover:bg-orange-700 transition-all duration-300">
+              Subscribe
+            </button>
+          </div>
+
+          <h2 className="text-xl font-bold mb-2">Follow Us</h2>
+          <div className="flex space-x-4 mt-2 text-xl">
+            <a
+              href="https://www.instagram.com/p/DOiAk5sAbYm/?igsh=ejRlejVweTdlMGJs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-orange-400"
+            >
               <FaInstagram />
             </a>
-            <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400">
-              <FaTwitter />
+            <a
+              href="https://www.facebook.com/share/p/17TFqSi3Sr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-orange-400"
+            >
+              <FaFacebookF />
             </a>
-            <a href="https://www.linkedin.com/company/think-academies" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
-              <FaLinkedin />
+            <a
+              href="https://x.com/etronh2so4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-orange-400"
+            >
+              <FaXTwitter />  {/* ← use the new “X” icon */}
             </a>
           </div>
         </div>
       </div>
 
-      {/* Footer Bottom */}
-      <div className="bg-gray-800 text-center py-4 text-sm">
-        <p>© 2025 IT Infrastructure Services. All rights reserved.</p>
+      <div className="border-t border-gray-700 text-center text-gray-400 py-4">
+        &copy; {new Date().getFullYear()} E-tron. All rights reserved.
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

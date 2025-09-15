@@ -1,108 +1,72 @@
-import React from 'react';
+// src/components/About.jsx
+import { motion } from "framer-motion";
 
-const About = () => {
+export default function About() {
   return (
-    <div className="px-6 py-12">
+    <section className="relative bg-white py-20 font-['Poppins']">
+      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        
+        {/* Left Content */}
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="space-y-6"
+        >
+          <span className="text-sm font-semibold tracking-wider uppercase text-[#d96327]">
+            Who We Are
+          </span>
+          <h1 className="text-4xl md:text-5xl font-bold text-[#283b91] leading-tight">
+            About <span className="text-[#d96327]">E-tron</span>
+          </h1>
+          <p className="text-gray-600 text-lg">
+            Welcome to E-tron! We are a leading provider of innovative technology solutions 
+            for modern businesses.
+          </p>
+          <p className="text-gray-600">
+            Our mission is to deliver high-quality products and services that empower 
+            our clients to succeed in a digital world.
+          </p>
 
-      {/* 🚀 Hero Section with Two Columns */}
-      <div className="flex flex-col md:flex-row items-center gap-8">
-        <div className="flex-1 text-center md:text-left">
-          <h1 className="text-4xl font-semibold text-navy-900 mb-4">Welcome to Think Academies</h1>
-          <p className="text-lg text-gray-700">We help businesses grow through powerful and smart digital marketing strategies.</p>
-        </div>
-        <div className="flex-1">
+          <button className="mt-4 px-6 py-3 bg-[#d96327] text-white rounded-2xl shadow-lg hover:bg-[#283b91] transition-all duration-300">
+            Learn More
+          </button>
+
+          {/* 👇 Added Oberoi family text below */}
+          <div className="mt-8 text-gray-700 text-lg leading-relaxed space-y-4">
+            <p>
+              The Oberoi family has been a significant presence in the battery industry since 1968, 
+              transitioning from trading to manufacturing with their own plant in 1981.
+            </p>
+            <p>
+              A key challenge in battery production was effectively cooling sulfuric acid while maintaining its quality.
+            </p>
+            <p>
+              They addressed this by developing a proprietary Automatic Acid Dilution Plant.
+            </p>
+            <p>
+              This plant ensures consistent acid quality and efficiency in battery production by diluting acid to specific gravities and quantities.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Right Image */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex justify-center"
+        >
           <img
-            src="About.png"
-            alt="ThinkAcademies"
-            className="w-full h-auto rounded-lg shadow-lg"
+            src="/A.png" // 👉 Replace with your actual image
+            alt="About E-tron"
+            className="rounded-2xl shadow-lg max-h-[420px] object-cover"
           />
-        </div>
+        </motion.div>
       </div>
 
-      {/* 🌟 Mid Hero Section with Scrolling Text */}
-      <div className="mt-12 py-8 bg-blue-100">
-        <div className="text-center text-xl font-semibold text-blue-700">
-          Boost Your Brand with Us — We design strategies that convert, engage, and inspire. Let's take your business to the next level.
-        </div>
-      </div>
-
-      {/* 📦 Horizontal Info Boxes */}
-<div className="flex flex-col md:flex-row gap-6 mt-12 justify-center items-stretch">
-  <div className="info-box text-center p-6 bg-blue-900 shadow-lg rounded-lg text-white w-full md:w-1/3">
-    <h2 className="text-2xl font-semibold mb-4">Our Mission</h2>
-    <p>Deliver top-notch digital marketing services that help businesses thrive online.</p>
-  </div>
-
-  <div className="info-box text-center p-6 bg-blue-900 shadow-lg rounded-lg text-white w-full md:w-1/3">
-    <h2 className="text-2xl font-semibold mb-4">Our Services</h2>
-    <p>SEO, PPC, Social Media, Content Marketing, Branding, and more.</p>
-  </div>
-
-  <div className="info-box text-center p-6 bg-blue-900 shadow-lg rounded-lg text-white w-full md:w-1/3">
-    <h2 className="text-2xl font-semibold mb-4">Why Us</h2>
-    <p>We combine data-driven decisions with creative storytelling to generate results.</p>
-  </div>
-</div>
-
-{/* 👥 Team Section */}
-<div className="mt-16 text-center">
-  <h2 className="text-3xl font-semibold text-navy-900 mb-8">Meet Our Team</h2>
-  <div className="flex justify-center gap-40">
-
-    {/* Shobhit Singh - IT Manager */}
-    <div className="team-card relative bg-[url('shobit.jpg')] bg-cover bg-center w-64 h-64 shadow-lg rounded-lg text-white">
-      <div className="absolute bottom-0 w-full bg-black/60 py-2 text-center">
-        <h3 className="text-xl font-semibold">Shobhit Singh</h3>
-        <p className="text-sm font-light">IT Manager</p>
-      </div>
-    </div>
-
-    {/* Tanu Chaudhary - Growth Marketing Manager */}
-    <div className="team-card relative bg-[url('tanu.jpg')] bg-cover bg-center w-64 h-64 shadow-lg rounded-lg text-white">
-      <div className="absolute bottom-0 w-full bg-black/60 py-2 text-center">
-        <h3 className="text-xl font-semibold">Tanu Chaudhary</h3>
-        <p className="text-sm font-light">Growth Marketing Manager</p>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-
-
-
-      {/* 🏢 Gallery Section */}
-      {/* 🏢 Gallery Section */}
-<div className="mt-16 bg-navy-900 py-12">
-  <h2 className="text-3xl font-semibold text-white text-center mb-8">Our Office Gallery</h2>
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-8">
-    <img
-      src="image1.png"
-      alt="Office 1"
-      className="w-full h-64 object-cover object-center rounded-lg shadow-md"
-    />
-    <img
-      src="image2.png"
-      alt="Office 2"
-      className="w-full h-64 object-cover object-center rounded-lg shadow-md"
-    />
-    <img
-      src="image3.png"
-      alt="Office 3"
-      className="w-full h-64 object-cover object-center rounded-lg shadow-md"
-    />
-    <img
-      src="image4.png"
-      alt="Office 4"
-      className="w-full h-64 object-cover object-center rounded-lg shadow-md"
-    />
-  </div>
-</div>
-
-
-    </div>
+      {/* Background Accent */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[#283b91]/5 -z-10"></div>
+    </section>
   );
-};
-
-export default About;
+}
